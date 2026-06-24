@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Securify | Premium Password Generator</title>
+  <meta name="description" content="Generate secure, custom, cryptographic random passwords instantly using Securify. Verify password strength, customize lengths, and track your recent generations.">
+  <meta name="keywords" content="Password Generator, Secure Password, Cryptographic, Random Password, Password Strength, Cybersecurity Tools">
+  <meta name="author" content="Securify">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Layout Container -->
+  <div class="app-container">
+    
+    <!-- Title Header -->
+    <header class="app-header">
+      <h1 class="app-title">SECURIFY</h1>
+      <p class="app-desc">Generate strong cryptographic passwords instantly</p>
+    </header>
+
+    <!-- Main Generator Card -->
+    <main class="generator-card">
+      
+      <!-- Password Result Box -->
+      <div class="password-display-wrapper">
+        <div class="password-text" id="passwordText">P@ssw0rd123!</div>
+        <div class="password-actions">
+          <button class="icon-btn" id="copyBtn" aria-label="Copy password to clipboard">
+            <!-- Copy Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span class="tooltip">Copy Password</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Password Length Slider -->
+      <div class="slider-control-group">
+        <div class="control-label-row">
+          <span class="control-title">Password Length</span>
+          <span class="length-val" id="lengthVal">16</span>
+        </div>
+        <input type="range" id="lengthSlider" class="range-slider" min="6" max="32" value="16" aria-label="Adjust password length">
+      </div>
+
+      <!-- Character Customization Checklist Grid -->
+      <div class="checkbox-grid">
+        
+        <!-- Uppercase -->
+        <label class="checkbox-container">
+          <input type="checkbox" id="uppercase" checked>
+          <span class="checkmark">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="checkbox-label">Uppercase</span>
+        </label>
+
+        <!-- Lowercase -->
+        <label class="checkbox-container">
+          <input type="checkbox" id="lowercase" checked>
+          <span class="checkmark">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="checkbox-label">Lowercase</span>
+        </label>
+
+        <!-- Numbers -->
+        <label class="checkbox-container">
+          <input type="checkbox" id="numbers" checked>
+          <span class="checkmark">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="checkbox-label">Numbers</span>
+        </label>
+
+        <!-- Symbols -->
+        <label class="checkbox-container">
+          <input type="checkbox" id="symbols" checked>
+          <span class="checkmark">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="checkbox-label">Symbols</span>
+        </label>
+
+      </div>
+
+      <!-- Password Strength Indicator -->
+      <div class="strength-section">
+        <span class="strength-title">Strength</span>
+        <div class="strength-indicator-box">
+          <span class="strength-text" id="strengthText">Strong</span>
+          <div class="strength-bars">
+            <span class="strength-bar"></span>
+            <span class="strength-bar"></span>
+            <span class="strength-bar"></span>
+            <span class="strength-bar"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Trigger Button -->
+      <button class="btn-generate" id="generateBtn">
+        Generate Secure Password
+        <!-- Sparkle/Generate Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+      </button>
+
+    </main>
+
+    <!-- History Panel -->
+    <section class="history-panel">
+      <div class="history-header">
+        <div class="history-title-wrap">
+          <!-- History Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <h2 class="history-title">Recent Generations</h2>
+        </div>
+        <button class="btn-clear-history" id="clearHistoryBtn">Clear All</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <!-- Rendered dynamically in JavaScript -->
+        <div class="history-empty">No recent passwords</div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
